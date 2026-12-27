@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout Demo</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; margin: 0; padding: 20px; background: #f5f5f5; }
+    .modal {
+      background: white;
+      width: 100%;
+      max-width: 548px;
+      margin: 40px auto;
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    }
+    .row { display: flex; justify-content: space-between; gap: 12px; margin: 12px 0; }
+    .promo-row input { flex: 1; min-width: 0; padding: 10px; border: 1px solid #ccc; border-radius: 6px; }
+    button { padding: 10px 16px; border: 0; border-radius: 6px; cursor: pointer; }
+    #applyBtn { background: #111; color: white; }
+    .footer { display: flex; justify-content: space-between; gap: 12px; margin-top: 24px; }
+    #payBtn { background: #16a34a; color: white; font-weight: bold; width: 200px; max-width: 100%; }
+    #payBtn:disabled { background: #9ca3af; cursor: not-allowed; }
+    #msg { min-height: 1.2em; }
+    .success { color: green; }
+    .error { color: #b91c1c; }
+    @media (max-width: 360px) {
+      .footer { flex-direction: column-reverse; }
+      #payBtn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <main class="modal">
+    <h1>Checkout</h1>
+    <div class="row"><span>Wireless Headphones</span><b>₹2,999</b></div>
+    <div class="row"><span>Delivery</span><b>₹99</b></div>
+
+    <div class="row promo-row">
+      <input id="promo" aria-label="Promo code" placeholder="Promo code try karo: SAVE10">
+      <button id="applyBtn" type="button">Apply</button>
+    </div>
+
+    <p id="msg" role="status" aria-live="polite"></p>
+    <div class="row"><span>Total</span><b id="total">₹3,098</b></div>
+
+    <div class="footer">
+      <button id="cancelBtn" type="button">Cancel</button>
+      <button id="payBtn" type="button">Pay Now</button>
+    </div>
+  </main>
+
+  <script>
+    const total = document.getElementById('total');
+    const msg = document.getElementById('msg');
+
+    document.getElementById('applyBtn').addEventListener('click', () => {
+      const code = document.getElementById('promo').value.trim();
+
+      if (code === 'SAVE10') {
+        total.textContent = '₹2,788';
+        msg.textContent = 'SAVE10 applied! 10% off mil gaya.';
+        msg.className = 'success';
+      } else {
+        total.textContent = '₹3,098';
+        msg.textContent = 'Invalid promo code';
+        msg.className = 'error';
+      }
+    });
+
+    document.getElementById('cancelBtn').addEventListener('click', () => alert('Cancelled'));
+    document.getElementById('payBtn').addEventListener('click', () => alert('Payment Successful!'));
+  </script>
+</body>
+</html>
